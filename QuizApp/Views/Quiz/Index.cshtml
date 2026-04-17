@@ -1,0 +1,28 @@
+﻿@model IEnumerable<QuizApp.Models.Quizzes>
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary">Available Quizzes</h1>
+        <p class="lead text-muted">Select a category and test your knowledge!</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-5">
+                <div class="card h-100 shadow-sm border-0 text-center p-3">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">@item.Title</h5>
+                        <p class="card-text text-muted">A set of 10 questions to test your knowledge.</p>
+
+                        @* DÜZELTME: @item.QuizId yerine @item.Id yazıyoruz *@
+                        <a asp-controller="Quiz" asp-action="Play" asp-route-id="@item.Id"
+                           class="btn btn-primary btn-lg w-100 shadow-sm mt-3">
+                            <i class="bi bi-play-fill"></i> Start Quiz
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div> 
